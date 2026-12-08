@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller 1: Mis pensamientos y emociones</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 26px 12px; background: linear-gradient(180deg, #b8daf8 0%, #e4f1fc 45%, #fbe8c4 100%); font-family: Georgia, serif; color: #0f2547; display: flex; justify-content: center; }
+  .hoja { background: linear-gradient(180deg, #ffffff 0%, #f5faff 60%, #fffaf0 100%); max-width: 800px; width: 100%; padding: 34px 26px; border-radius: 22px; border: 2.5px solid #d4af37; box-shadow: 0 18px 45px rgba(15,37,71,0.18), inset 0 0 0 5px #ffffff, inset 0 0 0 7px #1d5ca8; }
+  .barra { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1.5px solid #c5ddf5; }
+  .cap { font-size: 12.5px; font-weight: bold; color: #1d5ca8; letter-spacing: 1px; }
+  .barra input { border: 1.5px solid #2b74c7; border-radius: 20px; padding: 7px 14px; font-family: Georgia, serif; font-size: 13.5px; width: 225px; outline: none; background: #eef6ff; }
+  .cabecera { text-align: center; margin-bottom: 24px; }
+  .sello { display: inline-block; padding: 5px 18px; border-radius: 30px; background: linear-gradient(135deg, #dcecfb, #fff3d1); border: 1.5px solid #d4af37; font-size: 12px; letter-spacing: 2px; font-weight: bold; }
+  h1 { font-size: 33px; margin: 10px 0 4px 0; color: #0f2547; }
+  .saludo { font-size: 17px; color: #1d5ca8; font-weight: bold; margin: 6px 0; }
+  .intro { font-size: 15px; color: #264269; max-width: 560px; margin: 0 auto; line-height: 1.5; }
+  .sec { background: #eef6ff; border: 1.5px solid #9ec2e8; border-radius: 16px; padding: 18px; margin-bottom: 20px; }
+  .tit { display: flex; align-items: center; gap: 10px; font-size: 17.5px; font-weight: bold; margin-bottom: 6px; }
+  .num { width: 28px; height: 28px; border-radius: 50%; background: #1d5ca8; border: 1.5px solid #d4af37; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13.5px; flex-shrink: 0; }
+  .desc { font-size: 14px; color: #2d4c75; margin: 0 0 12px 0; }
+  .caritas { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .cara { background: #ffffff; border: 2px solid #9ec2e8; border-radius: 16px; padding: 13px 6px; cursor: pointer; text-align: center; transition: all 0.25s ease; }
+  .cara .em { font-size: 40px; display: block; margin-bottom: 4px; transition: transform 0.25s; }
+  .cara span { font-size: 14px; font-weight: bold; color: #0f2547; }
+  .cara:hover { border-color: #d4af37; transform: translateY(-3px); }
+  .cara.activa { background: radial-gradient(circle, #ffffff 5%, #ffe066 60%, #f5b915 100%) !important; border: 3px solid #d48806 !important; box-shadow: 0 0 30px #ffd700, 0 0 60px #ffae00 !important; transform: scale(1.15); }
+  .cara.activa .em { transform: scale(1.25); filter: drop-shadow(0 0 12px #ffffff); }
+  .aviso-emo { text-align: center; font-weight: bold; color: #8c5a00; background: #fff8dc; border: 1px solid #d4af37; border-radius: 20px; padding: 6px 14px; margin-bottom: 12px; display: none; font-size: 14px; }
+  .lbl { font-weight: bold; font-size: 14px; margin: 10px 0 5px 0; display: block; }
+  textarea, .campo { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #9ec2e8; font-family: Georgia, serif; font-size: 14.5px; color: #0f2547; outline: none; background: #ffffff; }
+  textarea { min-height: 64px; resize: vertical; }
+  textarea:focus, .campo:focus { border-color: #d4af37; box-shadow: 0 0 12px rgba(212,175,55,0.45); }
+  .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+  .g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .fila { margin-bottom: 8px; }
+  .fila label { display: block; font-size: 13px; font-weight: bold; color: #1d5ca8; margin-bottom: 2px; }
+  .div-pag { text-align: center; margin: 26px 0 18px 0; padding: 16px; background: linear-gradient(135deg, #d7ebfc, #fff1cc); border-radius: 16px; border: 2px solid #d4af37; }
+  .escala { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .n-esc { width: 35px; height: 35px; border-radius: 50%; border: 1.5px solid #1d5ca8; background: #fff; font-weight: bold; cursor: pointer; font-family: Georgia, serif; color: #0f2547; }
+  .n-esc.sel { background: #1d5ca8; color: #fff; border-color: #d4af37; box-shadow: 0 0 18px #ffd700; transform: scale(1.15); }
+  .cierre { text-align: center; font-style: italic; color: #1f3d66; margin: 18px 0; font-size: 15px; line-height: 1.5; }
+  .pie { text-align: center; margin-top: 18px; }
+  .btn { background: linear-gradient(135deg, #1d5ca8, #0f2547); color: #fff; border: 1.5px solid #d4af37; padding: 14px 28px; font-family: Georgia, serif; font-size: 15px; font-weight: bold; border-radius: 40px; cursor: pointer; }
+  .btn:hover { transform: scale(1.03); box-shadow: 0 8px 22px rgba(212,175,55,0.45); }
+  .volver { font-size: 13px; color: #4b6587; margin-top: 10px; font-style: italic; }
+  .chispa { position: fixed; pointer-events: none; font-size: 24px; animation: volar 1s ease-out forwards; z-index: 9999; }
+  @keyframes volar { 0% { transform: translate(0,0) scale(0.5); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(1.5); opacity: 0; } }
+  @media print { body { background: #fff; padding: 0; } .hoja { box-shadow: none; } .pie { display: none; } .barra input { border: none; font-weight: bold; } }
+</style>
+</head>
+<body>
+<div class="hoja">
+  <div class="barra"><div class="cap">✦ CAPÍTULO 1 • TALLER PRÁCTICO 1</div><input type="text" id="nom" placeholder="Escribe tu nombre aquí..." oninput="saludar()"></div>
+  <div class="cabecera"><div class="sello">🦋 TALLER INTERACTIVO 🦋</div><h1>Mis pensamientos y emociones</h1><div class="saludo" id="sal"></div><p class="intro">Un espacio para observar, registrar y comprender cómo piensas, sientes y respondes.</p></div>
+  <div class="sec">
+    <div class="tit"><div class="num">1</div>Mi registro de emociones</div>
+    <p class="desc">Toca cómo te sientes hoy para encender tu emoción y escribe qué influyó en tu ánimo:</p>
+    <div class="caritas">
+      <button type="button" class="cara" onclick="elegir(this,'Alegre',event)"><span class="em">😊</span><span>Alegre</span></button>
+      <button type="button" class="cara" onclick="elegir(this,'Tranquila',event)"><span class="em">😌</span><span>Tranquila</span></button>
+      <button type="button" class="cara" onclick="elegir(this,'Triste',event)"><span class="em">😢</span><span>Triste</span></button>
+      <button type="button" class="cara" onclick="elegir(this,'Enojada',event)"><span class="em">😠</span><span>Enojada</span></button>
+      <button type="button" class="cara" onclick="elegir(this,'Ansiosa',event)"><span class="em">😰</span><span>Ansiosa</span></button>
+      <button type="button" class="cara" onclick="elegir(this,'En calma',event)"><span class="em">🙂</span><span>En calma</span></button>
+    </div>
+    <div class="aviso-emo" id="aviso-emo"></div>
+    <label class="lbl">¿Qué ocurrió o qué pensé que me hizo sentir así?</label>
+    <textarea id="t1" placeholder="Escribe aquí lo que ocurrió o pensaste..."></textarea>
+  </div>
+  <div class="sec">
+    <div class="tit"><div class="num">2</div>Identifico mis pensamientos</div>
+    <div class="g3"><textarea id="p1" placeholder="Pensamiento 1..."></textarea><textarea id="p2" placeholder="Pensamiento 2..."></textarea><textarea id="p3" placeholder="Pensamiento 3..."></textarea></div>
+  </div>
+  <div class="g2">
+    <div class="sec">
+      <div class="tit"><div class="num">3</div>Registro de una situación</div>
+      <div class="fila"><label>Situación (¿Qué pasó?)</label><input type="text" class="campo" id="s1"></div>
+      <div class="fila"><label>Emoción (¿Cómo me sentí?)</label><input type="text" class="campo" id="s2"></div>
+      <div class="fila"><label>Pensamiento (¿Qué pensé?)</label><input type="text" class="campo" id="s3"></div>
+      <div class="fila"><label>Conducta (¿Cómo respondí?)</label><input type="text" class="campo" id="s4"></div>
+      <div class="fila"><label>Conclusión (¿Qué aprendí?)</label><input type="text" class="campo" id="s5"></div>
+    </div>
+    <div class="sec">
+      <div class="tit"><div class="num">4</div>Mi lista de autorregulación</div>
+      <div class="fila"><label>Cuando estoy triste...</label><input type="text" class="campo" id="a1"></div>
+      <div class="fila"><label>Cuando estoy ansiosa...</label><input type="text" class="campo" id="a2"></div>
+      <div class="fila"><label>Cuando estoy enojada...</label><input type="text" class="campo" id="a3"></div>
+      <div class="fila"><label>Cuando necesito tranquilidad...</label><input type="text" class="campo" id="a4"></div>
+      <div class="fila"><label>Cuando quiero recargarme de energía...</label><input type="text" class="campo" id="a5"></div>
+    </div>
+  </div>
+  <div class="div-pag"><h2 style="margin:0 0 4px 0;font-size:24px;">MI REGISTRO DE EMOCIONES</h2><p style="margin:0;font-style:italic;font-size:14.5px;">Aprende a reconocer lo que sientes.</p></div>
+  <div class="sec">
+    <label class="lbl">1. ¿Qué emoción estoy sintiendo?</label>
+    <input type="text" class="campo" id="r1" placeholder="Se llena al tocar una carita arriba o puedes escribirla aquí...">
+    <label class="lbl">2. ¿Qué situación pudo provocar esta emoción?</label>
+    <textarea id="r2" placeholder="Describe la situación..."></textarea>
+    <label class="lbl">3. ¿Con qué intensidad la estoy sintiendo? (0 = ninguna, 10 = máxima)</label>
+    <div class="escala" id="escala"></div>
+    <label class="lbl">4. ¿Qué recuerdo o experiencia relaciono con esta emoción?</label>
+    <textarea id="r4" placeholder="Escribe el recuerdo o experiencia..."></textarea>
